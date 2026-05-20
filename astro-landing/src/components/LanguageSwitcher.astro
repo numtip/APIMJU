@@ -1,0 +1,25 @@
+---
+// Language switcher component (pure Astro)
+const { currentLang, otherLabel } = Astro.props;
+const href = currentLang === 'en' ? '/th/' : '/en/';
+---
+
+<a
+  href={href}
+  style={{
+    color: 'var(--text)',
+    fontWeight: 500,
+    transition: 'color 0.2s ease',
+    cursor: 'pointer',
+  }}
+>
+  {otherLabel}
+</a>
+
+<style>
+  a:hover {
+    color: var(--accent);
+  }
+</style>
+
+

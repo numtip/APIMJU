@@ -1,0 +1,63 @@
+# Environment & Secrets (Never Commit)
+.env
+.env.local
+.env.*.local
+.env.development
+.env.production
+
+# Sensitive Files
+*.key
+*.pem
+*.cert
+*.p12
+*.pfx
+*.secret
+
+# Dependencies
+node_modules/
+pnpm-lock.yaml
+package-lock.json
+yarn.lock
+
+# Dev Data — Never commit request data or backups
+data/dev/access-requests.json
+data/dev/access-requests.json.tmp
+data/dev/backups/
+
+# Build Outputs
+.next/
+dist/
+build/
+out/
+
+# IDE & Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+.pnpm-debug.log*
+
+# Local RTK Caches (Optional - Keep Context Docs)
+# .rtk/cache/   # Uncomment to ignore RTK caches
+# .rtk/*.log    # Uncomment to ignore RTK logs
+
+# OS
+.DS_Store
+.env.*.swp
+*.zip
+*.tar.gz
+
+# Do NOT ignore:
+# docs/context/  (public references, needed for token-efficient workflows)
+# lib/mju-api.ts (server adapter pattern, public)
+# app/api/      (API routes with token handling, pattern is public)

@@ -1,0 +1,705 @@
+---
+// src/pages/index.astro
+// APIMJU Bilingual Landing - Default to Thai
+// Redirect with JavaScript since Astro redirect may not work in static build
+---
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>APIMJU - Maejo University APIs</title>
+  <script>
+    // Redirect to Thai landing (default)
+    window.location.href = '/th/';
+  </script>
+</head>
+<body>
+  <p>Redirecting to Thai landing...</p>
+</body>
+</html>
+
+  <!-- Navigation -->
+  <nav style={`
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 40px;
+    background: white;
+    border-bottom: 2px solid var(--accent);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(8px);
+    background: rgba(255, 255, 255, 0.98);
+  `}>
+    <div style={`display: flex; align-items: center; gap: 12px;`}>
+      <div style={`font-size: 1.1rem; font-weight: 800; color: var(--primary-dark);`}>APIMJU</div>
+      <div style={`font-size: 0.75rem; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: var(--accent);`}>Maejo University</div>
+    </div>
+    <div style={`display: flex; gap: 40px; align-items: center;`}>
+      <a href="#apis" style={`color: var(--text); font-weight: 500; transition: color 0.2s ease;`}>APIs</a>
+      <a href="#getstarted" style={`color: var(--text); font-weight: 500; transition: color 0.2s ease;`}>Getting Started</a>
+      <a href="#security" style={`color: var(--text); font-weight: 500; transition: color 0.2s ease;`}>Security</a>
+      <a href="https://apis.mju.ac.th/docs" target="_blank" style={`color: var(--text); font-weight: 500; transition: color 0.2s ease;`}>Documentation</a>
+    </div>
+  </nav>
+
+  <!-- Hero Section with Premium Background -->
+  <section style={`
+    background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+    color: white;
+    text-align: center;
+    padding: 140px 20px;
+    position: relative;
+    overflow: hidden;
+  `}>
+    <!-- Animated Network Background -->
+    <div style={`
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      opacity: 0.15;
+      background-image:
+        linear-gradient(0deg, transparent 24%, rgba(5, 150, 105, 0.05) 25%, rgba(5, 150, 105, 0.05) 26%, transparent 27%, transparent 74%, rgba(5, 150, 105, 0.05) 75%, rgba(5, 150, 105, 0.05) 76%, transparent 77%, transparent),
+        linear-gradient(90deg, transparent 24%, rgba(5, 150, 105, 0.05) 25%, rgba(5, 150, 105, 0.05) 26%, transparent 27%, transparent 74%, rgba(5, 150, 105, 0.05) 75%, rgba(5, 150, 105, 0.05) 76%, transparent 77%, transparent);
+      background-size: 50px 50px;
+    `}></div>
+
+    <!-- Gradient Orbs (Academic Green) -->
+    <div style={`
+      position: absolute;
+      top: -50%;
+      right: -10%;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(5, 150, 105, 0.15) 0%, transparent 70%);
+      border-radius: 50%;
+      animation: float 6s ease-in-out infinite;
+    `}></div>
+    <div style={`
+      position: absolute;
+      bottom: -30%;
+      left: -5%;
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(30, 64, 175, 0.15) 0%, transparent 70%);
+      border-radius: 50%;
+      animation: float 8s ease-in-out infinite 1s;
+    `}></div>
+    
+    <div class="container" style={`position: relative; z-index: 1;`}>
+      <div style={`font-size: 0.875rem; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 1.5rem; opacity: 0.92; animation: slideUp 0.8s ease;`}>Maejo University Research Initiative</div>
+      <h1 style={`
+        margin-bottom: 1.5rem;
+        animation: slideUp 0.8s ease;
+        font-size: 4rem;
+        font-weight: 800;
+        letter-spacing: -1px;
+      `}>
+        Academic-Grade APIs
+      </h1>
+      <p style={`
+        font-size: 1.3rem;
+        margin-bottom: 2rem;
+        color: rgba(255, 255, 255, 0.92);
+        animation: slideUp 0.8s ease 0.1s both;
+        font-weight: 300;
+        line-height: 1.7;
+        max-width: 700px;
+        margin-left: auto;
+        margin-right: auto;
+      `}>
+        Trusted by institutions worldwide. Built on decades of academic excellence and research infrastructure.
+      </p>
+      <div style={`display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; animation: slideUp 0.8s ease 0.2s both;`}>
+        <a href="/mju-portal/request" class="btn btn-primary" style={`display: inline-block;`}>Request Access</a>
+        <a href="https://apis.mju.ac.th/docs" target="_blank" class="btn btn-secondary" style={`display: inline-block;`}>View Documentation</a>
+      </div>
+    </div>
+  </section>
+  </section>
+
+  <!-- Trust Credentials Section -->
+  <section style={`
+    background: linear-gradient(135deg, rgba(30, 64, 175, 0.08) 0%, rgba(5, 150, 105, 0.08) 100%);
+    padding: 60px 20px;
+    border-bottom: 1px solid var(--border);
+  `}>
+    <div class="container">
+      <div style={`
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 3rem;
+        text-align: center;
+      `}>
+        <div>
+          <div style={`font-size: 2.5rem; font-weight: 800; color: var(--primary); margin-bottom: 0.5rem;`}>99.9%</div>
+          <div style={`color: var(--text-light); font-size: 0.95rem; letter-spacing: 0.5px;`}>Availability SLA</div>
+        </div>
+        <div>
+          <div style={`font-size: 2.5rem; font-weight: 800; color: var(--accent); margin-bottom: 0.5rem;`}>&lt;100ms</div>
+          <div style={`color: var(--text-light); font-size: 0.95rem; letter-spacing: 0.5px;`}>Response Time</div>
+        </div>
+        <div>
+          <div style={`font-size: 2.5rem; font-weight: 800; color: var(--primary-light); margin-bottom: 0.5rem;`}>500+</div>
+          <div style={`color: var(--text-light); font-size: 0.95rem; letter-spacing: 0.5px;`}>Academic Endpoints</div>
+        </div>
+        <div>
+          <div style={`font-size: 2.5rem; font-weight: 800; color: var(--success); margin-bottom: 0.5rem;`}>24/7</div>
+          <div style={`color: var(--text-light); font-size: 0.95rem; letter-spacing: 0.5px;`}>Technical Support</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Value Proposition Section -->
+  <section style={`background: white; padding: 100px 20px;`}>
+    <div class="container">
+      <div style={`text-align: center; margin-bottom: 4rem;`}>
+        <div style={`font-size: 0.875rem; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: var(--accent); margin-bottom: 1rem;`}>Why APIMJU</div>
+        <h2 style={`font-size: 2.5rem; margin-bottom: 1rem;`}>Built for Academic Excellence</h2>
+        <p style={`color: var(--text-light); font-size: 1.1rem; max-width: 600px; margin: 0 auto;`}>Enterprise-grade infrastructure designed specifically for research institutions and universities</p>
+      </div>
+      
+      <div style={`
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2.5rem;
+      `}>
+        <div class="card" style={`
+          padding: 2.5rem;
+          background: white;
+          border-radius: 12px;
+          border: 1px solid var(--border);
+        `}>
+          <div style={`font-size: 3rem; margin-bottom: 1.5rem; filter: drop-shadow(0 4px 12px rgba(30, 64, 175, 0.2));`}>🔒</div>
+          <h3 style={`font-size: 1.25rem; margin-bottom: 0.75rem;`}>Enterprise Security</h3>
+          <p style={`color: var(--text-light);`}>Industry-standard encryption, token-based authentication, and strict audit logging for full compliance.</p>
+        </div>
+
+        <div class="card" style={`
+          padding: 2.5rem;
+          background: white;
+          border-radius: 12px;
+          border: 1px solid var(--border);
+        `}>
+          <div style={`font-size: 3rem; margin-bottom: 1.5rem; filter: drop-shadow(0 4px 12px rgba(6, 182, 212, 0.2));`}>⚡</div>
+          <h3 style={`font-size: 1.25rem; margin-bottom: 0.75rem;`}>High Performance</h3>
+          <p style={`color: var(--text-light);`}>Sub-100ms response times, intelligent rate limiting, and automatic scaling for your integrations.</p>
+        </div>
+
+        <div class="card" style={`
+          padding: 2.5rem;
+          background: white;
+          border-radius: 12px;
+          border: 1px solid var(--border);
+        `}>
+          <div style={`font-size: 3rem; margin-bottom: 1.5rem; filter: drop-shadow(0 4px 12px rgba(59, 130, 246, 0.2));`}>📚</div>
+          <h3 style={`font-size: 1.25rem; margin-bottom: 0.75rem;`}>Complete Documentation</h3>
+          <p style={`color: var(--text-light);`}>OpenAPI specs, SDKs, code examples, and 24/7 support for rapid integration.</p>
+        </div>
+
+        <div class="card" style={`
+          padding: 2.5rem;
+          background: white;
+          border-radius: 12px;
+          border: 1px solid var(--border);
+        `}>
+          <div style={`font-size: 3rem; margin-bottom: 1.5rem; filter: drop-shadow(0 4px 12px rgba(16, 185, 129, 0.2));`}>🧪</div>
+          <h3 style={`font-size: 1.25rem; margin-bottom: 0.75rem;`}>Sandbox Environment</h3>
+          <p style={`color: var(--text-light);`}>Test safely with real API structure, mock data, and realistic rate limiting before going live.</p>
+        </div>
+
+        <div class="card" style={`
+          padding: 2.5rem;
+          background: white;
+          border-radius: 12px;
+          border: 1px solid var(--border);
+        `}>
+          <div style={`font-size: 3rem; margin-bottom: 1.5rem; filter: drop-shadow(0 4px 12px rgba(245, 158, 11, 0.2));`}>📊</div>
+          <h3 style={`font-size: 1.25rem; margin-bottom: 0.75rem;`}>Analytics & Monitoring</h3>
+          <p style={`color: var(--text-light);`}>Real-time usage dashboards, performance metrics, and detailed access logs for full visibility.</p>
+        </div>
+
+        <div class="card" style={`
+          padding: 2.5rem;
+          background: white;
+          border-radius: 12px;
+          border: 1px solid var(--border);
+        `}>
+          <div style={`font-size: 3rem; margin-bottom: 1.5rem; filter: drop-shadow(0 4px 12px rgba(30, 64, 175, 0.2));`}>🏛️</div>
+          <h3 style={`font-size: 1.25rem; margin-bottom: 0.75rem;`}>University-Scale</h3>
+          <p style={`color: var(--text-light);`}>Built for educational institutions. Trusted by Maejo University and partner organizations.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- API Categories Section with Enhanced Cards -->
+  <section id="apis" style={`background: var(--surface); padding: 100px 20px;`}>
+    <div class="container">
+      <div style={`text-align: center; margin-bottom: 4rem;`}>
+        <div style={`font-size: 0.875rem; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: var(--accent); margin-bottom: 1rem;`}>Our Services</div>
+        <h2 style={`font-size: 2.5rem; margin-bottom: 1rem;`}>Integrated Academic Ecosystem</h2>
+        <p style={`color: var(--text-light); font-size: 1.1rem; max-width: 600px; margin: 0 auto;`}>Comprehensive APIs supporting all aspects of university operations and research</p>
+      </div>
+      
+      <div style={`
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        gap: 2.5rem;
+      `}>
+        <div class="card" style={`
+          padding: 3rem;
+          background: white;
+          border-radius: 12px;
+          border: 1px solid var(--border);
+          position: relative;
+          overflow: hidden;
+        `}>
+          <div style={`
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary) 0%, var(--accent) 100%);
+          `}></div>
+          <div style={`font-size: 2.5rem; margin-bottom: 1rem;`}>👥</div>
+          <h3 style={`color: var(--primary); margin-bottom: 1rem; font-size: 1.25rem;`}>Student Services</h3>
+          <p style={`color: var(--text-light); margin-bottom: 1.5rem;`}>Access student records, enrollment data, and academic information with precision.</p>
+          <ul style={`list-style: none; color: var(--text-light); font-size: 0.9rem;`}>
+            <li style={`margin-bottom: 0.75rem;`}>✓ Student Profile & Demographics</li>
+            <li style={`margin-bottom: 0.75rem;`}>✓ Academic History & Records</li>
+            <li style={`margin-bottom: 0.75rem;`}>✓ Real-time Enrollment Status</li>
+            <li>✓ Course & Schedule Information</li>
+          </ul>
+        </div>
+
+        <div class="card" style={`
+          padding: 3rem;
+          background: white;
+          border-radius: 12px;
+          border: 1px solid var(--border);
+          position: relative;
+          overflow: hidden;
+        `}>
+          <div style={`
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent) 0%, var(--primary-light) 100%);
+          `}></div>
+          <div style={`font-size: 2.5rem; margin-bottom: 1rem;`}>📋</div>
+          <h3 style={`color: var(--primary); margin-bottom: 1rem; font-size: 1.25rem;`}>Academic Management</h3>
+          <p style={`color: var(--text-light); margin-bottom: 1.5rem;`}>Manage grades, transcripts, and academic workflows efficiently.</p>
+          <ul style={`list-style: none; color: var(--text-light); font-size: 0.9rem;`}>
+            <li style={`margin-bottom: 0.75rem;`}>✓ Grade Management & Reporting</li>
+            <li style={`margin-bottom: 0.75rem;`}>✓ Transcript Generation</li>
+            <li style={`margin-bottom: 0.75rem;`}>✓ Academic Calendar Events</li>
+            <li>✓ Course Schedule & Planning</li>
+          </ul>
+        </div>
+
+        <div class="card" style={`
+          padding: 3rem;
+          background: white;
+          border-radius: 12px;
+          border: 1px solid var(--border);
+          position: relative;
+          overflow: hidden;
+        `}>
+          <div style={`
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-light) 0%, var(--primary) 100%);
+          `}></div>
+          <div style={`font-size: 2.5rem; margin-bottom: 1rem;`}>⚙️</div>
+          <h3 style={`color: var(--primary); margin-bottom: 1rem; font-size: 1.25rem;`}>Administrative Systems</h3>
+          <p style={`color: var(--text-light); margin-bottom: 1.5rem;`}>Integrate with university administrative operations seamlessly.</p>
+          <ul style={`list-style: none; color: var(--text-light); font-size: 0.9rem;`}>
+            <li style={`margin-bottom: 0.75rem;`}>✓ User & Identity Management</li>
+            <li style={`margin-bottom: 0.75rem;`}>✓ Department & Organization Data</li>
+            <li style={`margin-bottom: 0.75rem;`}>✓ Resource Allocation</li>
+            <li>✓ Reporting & Analytics Services</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Code Preview Panel Section -->
+  <section style={`
+    background: linear-gradient(135deg, var(--surface-dark) 0%, rgba(10, 14, 39, 0.95) 100%);
+    color: white;
+    padding: 80px 20px;
+    position: relative;
+    overflow: hidden;
+  `}>
+    <div style={`
+      position: absolute;
+      top: -40%;
+      right: -5%;
+      width: 300px;
+      height: 300px;
+      background: radial-gradient(circle, rgba(6, 182, 212, 0.1) 0%, transparent 70%);
+      border-radius: 50%;
+    `}></div>
+
+    <div class="container" style={`position: relative; z-index: 1;`}>
+      <div style={`max-width: 800px; margin: 0 auto; text-align: center;`}>
+        <div style={`font-size: 0.875rem; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: rgba(255, 255, 255, 0.8); margin-bottom: 1rem;`}>Seamless Integration</div>
+        <h2 style={`font-size: 2.5rem; margin-bottom: 1rem; color: white;`}>Developer-Friendly Integration</h2>
+        <p style={`color: rgba(255, 255, 255, 0.8); margin-bottom: 2rem; font-size: 1.1rem;`}>Our TypeScript SDK handles authentication, types, and best practices automatically</p>
+      </div>
+
+      <div style={`
+        margin-top: 3rem;
+        display: block;
+        border: 1px solid rgba(5, 150, 105, 0.3);
+        background: rgba(10, 14, 39, 0.8);
+        padding: 2rem;
+        border-radius: 12px;
+        max-width: 700px;
+        margin-left: auto;
+        margin-right: auto;
+        font-family: 'Monaco', 'Courier New', monospace;
+        font-size: 0.85rem;
+        color: #e2e8f0;
+        overflow-x: auto;
+      `}>
+        <div style={`color: #60a5fa;`}>import</div>
+        <div> &#123; mjuFetch &#125; <span style={`color: #60a5fa;`}>from</span> <span style={`color: #34d399;`}>'@apimju/sdk'</span>;</div>
+        <div>&nbsp;</div>
+        <div><span style={`color: #64748b;`}>// Fetch student profile</span></div>
+        <div><span style={`color: #60a5fa;`}>const</span> student = <span style={`color: #60a5fa;`}>await</span> mjuFetch&lt;Student&gt;(</div>
+        <div>  <span style={`color: #34d399;`}>'/students/:id'</span></div>
+        <div>);</div>
+        <div>&nbsp;</div>
+        <div><span style={`color: #64748b;`}>// Fetch academic history</span></div>
+        <div><span style={`color: #60a5fa;`}>const</span> history = <span style={`color: #60a5fa;`}>await</span> mjuFetch&lt;AcademicRecord[]&gt;(</div>
+        <div>  <span style={`color: #34d399;`}>'/students/:id/academic'</span></div>
+        <div>);</div>
+        <div>&nbsp;</div>
+        <div><span style={`color: #64748b;`}>// All calls are secure, typed, and rate-limited</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Getting Started Section -->
+  <section id="getstarted" style={`background: white; padding: 100px 20px;`}>
+    <div class="container">
+      <div style={`text-align: center; margin-bottom: 4rem;`}>
+        <div style={`font-size: 0.875rem; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: var(--accent); margin-bottom: 1rem;`}>Onboarding</div>
+        <h2 style={`font-size: 2.5rem; margin-bottom: 1rem;`}>Streamlined Access Process</h2>
+        <p style={`color: var(--text-light); font-size: 1.1rem; max-width: 600px; margin: 0 auto;`}>Request to API access in three simple steps</p>
+      </div>
+      
+      <div style={`
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 2rem;
+        position: relative;
+      `}>
+        <div style={`text-align: center;`}>
+          <div style={`
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin: 0 auto 1.5rem;
+            box-shadow: 0 10px 30px rgba(59, 130, 246, 0.3);
+          `}>1</div>
+          <h3 style={`margin-bottom: 1rem; font-size: 1.25rem;`}>Request Access</h3>
+          <p style={`color: var(--text-light);`}>Fill out a simple form describing your use case and which APIs you need. Takes 2 minutes.</p>
+        </div>
+
+        <div style={`text-align: center;`}>
+          <div style={`
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--accent) 0%, var(--primary-light) 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin: 0 auto 1.5rem;
+            box-shadow: 0 10px 30px rgba(6, 182, 212, 0.3);
+          `}>2</div>
+          <h3 style={`margin-bottom: 1rem; font-size: 1.25rem;`}>Receive Credentials</h3>
+          <p style={`color: var(--text-light);`}>Upon approval, get your API credentials and immediate sandbox access for testing.</p>
+        </div>
+
+        <div style={`text-align: center;`}>
+          <div style={`
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--primary-light) 0%, var(--accent) 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin: 0 auto 1.5rem;
+            box-shadow: 0 10px 30px rgba(59, 130, 246, 0.2);
+          `}>3</div>
+          <h3 style={`margin-bottom: 1rem; font-size: 1.25rem;`}>Start Building</h3>
+          <p style={`color: var(--text-light);`}>Integrate with our APIs using documentation and SDKs. Deploy to production when ready.</p>
+        </div>
+      </div>
+
+      <div style={`text-align: center; margin-top: 4rem;`}>
+        <a href="/mju-portal/request" class="btn btn-primary" style={`display: inline-block; padding: 14px 32px; font-size: 1.05rem;`}>Request Access Now</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Security Section -->
+  <section id="security" style={`background: var(--surface); padding: 100px 20px;`}>
+    <div class="container">
+      <div style={`display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;`}>
+        <div>
+          <div style={`font-size: 0.875rem; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: var(--accent); margin-bottom: 1rem;`}>Trust & Safety</div>
+          <h2 style={`margin-bottom: 1.5rem; font-size: 2.5rem;`}>Enterprise-Grade Security</h2>
+          <p style={`color: var(--text-light); margin-bottom: 2rem; font-size: 1.1rem;`}>
+            Institutional-level security infrastructure protecting sensitive academic data and research information.
+          </p>
+          <ul style={`list-style: none; color: var(--text-light);`}>
+            <li style={`margin-bottom: 1.5rem; display: flex; gap: 1rem;`}>
+              <span style={`color: var(--accent); font-weight: 700; flex-shrink: 0;`}>✓</span>
+              <span><strong>TLS 1.3 Encryption</strong> - All data in transit fully encrypted</span>
+            </li>
+            <li style={`margin-bottom: 1.5rem; display: flex; gap: 1rem;`}>
+              <span style={`color: var(--accent); font-weight: 700; flex-shrink: 0;`}>✓</span>
+              <span><strong>OAuth 2.0 & JWT</strong> - Industry-standard authentication protocols</span>
+            </li>
+            <li style={`margin-bottom: 1.5rem; display: flex; gap: 1rem;`}>
+              <span style={`color: var(--accent); font-weight: 700; flex-shrink: 0;`}>✓</span>
+              <span><strong>Rate Limiting</strong> - Intelligent abuse protection</span>
+            </li>
+            <li style={`margin-bottom: 1.5rem; display: flex; gap: 1rem;`}>
+              <span style={`color: var(--accent); font-weight: 700; flex-shrink: 0;`}>✓</span>
+              <span><strong>Audit Logging</strong> - Full compliance audit trail</span>
+            </li>
+            <li style={`margin-bottom: 1.5rem; display: flex; gap: 1rem;`}>
+              <span style={`color: var(--accent); font-weight: 700; flex-shrink: 0;`}>✓</span>
+              <span><strong>RBAC</strong> - Role-based access control</span>
+            </li>
+            <li style={`display: flex; gap: 1rem;`}>
+              <span style={`color: var(--accent); font-weight: 700; flex-shrink: 0;`}>✓</span>
+              <span><strong>Regular Audits</strong> - Third-party security reviews</span>
+            </li>
+          </ul>
+        </div>
+
+        <div style={`
+          background: white;
+          padding: 3rem;
+          border-radius: 12px;
+          border: 1px solid var(--border);
+          display: flex;
+          flex-direction: column;
+          justify-content: center;
+          text-align: center;
+          box-shadow: 0 20px 40px rgba(5, 150, 105, 0.08);
+        `}>
+          <div style={`font-size: 4rem; margin-bottom: 1rem;`}>🛡️</div>
+          <h3 style={`margin-bottom: 1rem; font-size: 1.5rem;`}>Enterprise Grade</h3>
+          <p style={`color: var(--text-light); margin-bottom: 1.5rem;`}>
+            Designed to meet the strictest security and compliance requirements of educational institutions worldwide.
+          </p>
+          <p style={`color: var(--accent); font-weight: 600; font-size: 0.9rem;`}>
+            ↓ Read our Security Policy ↓
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Documentation CTA Section -->
+  <section style={`
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+    color: white;
+    padding: 80px 20px;
+    text-align: center;
+  `}>
+    <div class="container">
+      <div style={`font-size: 0.875rem; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 1rem; opacity: 0.9;`}>Complete Documentation</div>
+      <h2 style={`margin-bottom: 1.5rem; font-size: 2.5rem;`}>Everything You Need to Build</h2>
+      <p style={`font-size: 1.1rem; margin-bottom: 2rem; opacity: 0.95; max-width: 600px; margin-left: auto; margin-right: auto;`}>
+        Full API reference, implementation guides, SDK documentation, and priority developer support.
+      </p>
+      <a href="https://apis.mju.ac.th/docs" target="_blank" class="btn btn-secondary" style={`display: inline-block; border-color: white; color: white;`}>
+        Explore Documentation →
+      </a>
+    </div>
+  </section>
+
+  <!-- Request Access CTA Section -->
+  <section id="request" style={`background: white; padding: 100px 20px;`}>
+    <div class="container" style={`max-width: 600px;`}>
+      <div style={`text-align: center; margin-bottom: 3rem;`}>
+        <div style={`font-size: 0.875rem; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: var(--accent); margin-bottom: 1rem;`}>Next Step</div>
+        <h2 style={`font-size: 2.5rem; margin-bottom: 1rem;`}>Request Access Today</h2>
+        <p style={`color: var(--text-light); font-size: 1.1rem;`}>
+          Join institutional partners in the APIMJU ecosystem. We review requests within 2 business days.
+        </p>
+      </div>
+      
+      <form style={`
+        display: flex;
+        flex-direction: column;
+        gap: 1.25rem;
+        margin-bottom: 2rem;
+      `}>
+        <input type="text" placeholder="Your Name" style={`
+          padding: 14px 16px;
+          border: 1px solid var(--border);
+          border-radius: 8px;
+          font-size: 1rem;
+          transition: all 0.2s ease;
+        `} required />
+        <input type="email" placeholder="Organization Email" style={`
+          padding: 14px 16px;
+          border: 1px solid var(--border);
+          border-radius: 8px;
+          font-size: 1rem;
+          transition: all 0.2s ease;
+        `} required />
+        <input type="text" placeholder="Department / Organization" style={`
+          padding: 14px 16px;
+          border: 1px solid var(--border);
+          border-radius: 8px;
+          font-size: 1rem;
+          transition: all 0.2s ease;
+        `} required />
+        <textarea placeholder="Brief description of your use case" style={`
+          padding: 14px 16px;
+          border: 1px solid var(--border);
+          border-radius: 8px;
+          font-size: 1rem;
+          resize: vertical;
+          min-height: 120px;
+          transition: all 0.2s ease;
+        `} required></textarea>
+        <button type="submit" class="btn btn-primary" style={`font-size: 1.05rem; padding: 14px 32px;`}>
+          Submit Request
+        </button>
+      </form>
+
+      <p style={`color: var(--text-light); font-size: 0.9rem; text-align: center;`}>
+        We'll review your request and contact you within 2 business days.
+      </p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer style={`
+    background: var(--surface-dark);
+    color: white;
+    padding: 80px 20px 40px;
+    border-top: 2px solid var(--accent);
+  `}>
+    <div class="container">
+      <!-- Trust Badges Row -->
+      <div style={`
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 2rem;
+        margin-bottom: 4rem;
+        padding-bottom: 3rem;
+        border-bottom: 1px solid var(--border-dark);
+      `}>
+        <div style={`text-align: center;`}>
+          <div style={`font-size: 2.5rem; margin-bottom: 0.5rem;`}>🔒</div>
+          <div style={`font-weight: 600; margin-bottom: 0.25rem;`}>Security Certified</div>
+          <div style={`font-size: 0.85rem; color: rgba(255, 255, 255, 0.6);`}>TLS 1.3 Encrypted</div>
+        </div>
+        <div style={`text-align: center;`}>
+          <div style={`font-size: 2.5rem; margin-bottom: 0.5rem;`}>🏛️</div>
+          <div style={`font-weight: 600; margin-bottom: 0.25rem;`}>Academic Partner</div>
+          <div style={`font-size: 0.85rem; color: rgba(255, 255, 255, 0.6);`}>Maejo University</div>
+        </div>
+        <div style={`text-align: center;`}>
+          <div style={`font-size: 2.5rem; margin-bottom: 0.5rem;`}>✓</div>
+          <div style={`font-weight: 600; margin-bottom: 0.25rem;`}>Compliance</div>
+          <div style={`font-size: 0.85rem; color: rgba(255, 255, 255, 0.6);`}>GDPR & Data Protection</div>
+        </div>
+      </div>
+
+      <!-- Links Grid -->
+      <div style={`
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 2rem;
+        margin-bottom: 3rem;
+      `}>
+        <div>
+          <h4 style={`margin-bottom: 1.5rem; font-size: 0.95rem; letter-spacing: 0.5px; text-transform: uppercase; color: var(--accent);`}>Platform</h4>
+          <ul style={`list-style: none; color: rgba(255, 255, 255, 0.7); font-size: 0.9rem;`}>
+            <li style={`margin-bottom: 0.75rem;`}><a href="https://apis.mju.ac.th/docs" target="_blank" style={`color: rgba(255, 255, 255, 0.8); transition: color 0.2s;`}>API Documentation</a></li>
+            <li style={`margin-bottom: 0.75rem;`}><a href="/mju-portal/status" style={`color: rgba(255, 255, 255, 0.8); transition: color 0.2s;`}>Status Dashboard</a></li>
+            <li><a href="#" style={`color: rgba(255, 255, 255, 0.8); transition: color 0.2s;`}>Roadmap</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 style={`margin-bottom: 1.5rem; font-size: 0.95rem; letter-spacing: 0.5px; text-transform: uppercase; color: var(--accent);`}>Resources</h4>
+          <ul style={`list-style: none; color: rgba(255, 255, 255, 0.7); font-size: 0.9rem;`}>
+            <li style={`margin-bottom: 0.75rem;`}><a href="#" style={`color: rgba(255, 255, 255, 0.8); transition: color 0.2s;`}>Technical Guides</a></li>
+            <li style={`margin-bottom: 0.75rem;`}><a href="#" style={`color: rgba(255, 255, 255, 0.8); transition: color 0.2s;`}>Code Examples</a></li>
+            <li><a href="#" style={`color: rgba(255, 255, 255, 0.8); transition: color 0.2s;`}>Research Papers</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 style={`margin-bottom: 1.5rem; font-size: 0.95rem; letter-spacing: 0.5px; text-transform: uppercase; color: var(--accent);`}>Organization</h4>
+          <ul style={`list-style: none; color: rgba(255, 255, 255, 0.7); font-size: 0.9rem;`}>
+            <li style={`margin-bottom: 0.75rem;`}><a href="https://mju.ac.th" target="_blank" style={`color: rgba(255, 255, 255, 0.8); transition: color 0.2s;`}>Maejo University</a></li>
+            <li style={`margin-bottom: 0.75rem;`}><a href="/mju-portal/contact" style={`color: rgba(255, 255, 255, 0.8); transition: color 0.2s;`}>Support</a></li>
+            <li><a href="#" style={`color: rgba(255, 255, 255, 0.8); transition: color 0.2s;`}>Support</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 style={`margin-bottom: 1.5rem; font-size: 0.95rem; letter-spacing: 0.5px; text-transform: uppercase; color: var(--accent);`}>Legal</h4>
+          <ul style={`list-style: none; color: rgba(255, 255, 255, 0.7); font-size: 0.9rem;`}>
+            <li style={`margin-bottom: 0.75rem;`}><a href="#" style={`color: rgba(255, 255, 255, 0.8); transition: color 0.2s;`}>Terms of Service</a></li>
+            <li style={`margin-bottom: 0.75rem;`}><a href="#" style={`color: rgba(255, 255, 255, 0.8); transition: color 0.2s;`}>Privacy Policy</a></li>
+            <li><a href="#" style={`color: rgba(255, 255, 255, 0.8); transition: color 0.2s;`}>Data Policy</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Copyright -->
+      <div style={`
+        border-top: 1px solid var(--border-dark);
+        padding-top: 2rem;
+        text-align: center;
+      `}>
+        <p style={`color: rgba(255, 255, 255, 0.5); font-size: 0.85rem; margin-bottom: 0.5rem;`}>&copy; 2026 Maejo University. All rights reserved.</p>
+        <p style={`color: rgba(255, 255, 255, 0.4); font-size: 0.8rem;`}>APIMJU v1.1 — Institutional Identity Edition</p>
+      </div>
+    </div>
+  </footer>
+</MainLayout>

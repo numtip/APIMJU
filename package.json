@@ -1,0 +1,23 @@
+{
+  "name": "apimju",
+  "version": "0.1.0",
+  "description": "APIMJU – Maejo University API Platform (monorepo root)",
+  "private": true,
+  "scripts": {
+    "build:astro": "cd astro-landing && npm install && npm run build",
+    "dev:astro": "cd astro-landing && npm install && npm run dev",
+    "check:backend": "npx tsc --noEmit --project tsconfig.json",
+    "check:routes": "npx tsc --noEmit --project tsconfig.json && echo 'All routes OK'",
+    "health:local": "curl -s http://localhost:3000/api/mju/health | npx --yes json || echo 'Server not running. Start with: npx next dev'",
+    "type-check": "npx tsc --noEmit --project tsconfig.json"
+  },
+  "devDependencies": {
+    "typescript": "^5.4.5",
+    "@types/node": "^20.14.0",
+    "@types/react": "^18.3.0",
+    "next": "^14.2.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

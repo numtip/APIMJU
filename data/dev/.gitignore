@@ -1,0 +1,5 @@
+# Local development data - never commit
+*.json
+*.db
+*.sqlite
+*.log

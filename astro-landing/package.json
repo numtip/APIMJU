@@ -1,0 +1,14 @@
+{
+  "name": "apimju-landing",
+  "version": "1.0.0",
+  "description": "APIMJU - Maejo University API Platform Landing Page",
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev --host",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "astro": "^4.15.0"
+  }
+}
